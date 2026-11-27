@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Jellyfin-Passwort</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <div class="kopf"><span class="led" aria-hidden="true"></span>Jellyfin · Passwort</div>
+    <div class="inhalt">
+      <h1>Dein Passwort für Jellyfin</h1>
+      <p id="hinweis">Das Passwort wird genau einmal angezeigt. Halte etwas bereit, wo du es speicherst,
+        zum Beispiel deinen Passwortmanager.</p>
+      <button id="zeigen" type="button">Passwort anzeigen</button>
+      <p class="meldung" id="meldung" role="status" aria-live="polite"></p>
+
+      <div id="ergebnis" hidden>
+        <div class="lcd"><span>Benutzer</span> <b id="benutzer"></b><br><span>Passwort</span> <b id="passwort"></b></div>
+        <div class="zeile">
+          <button id="kopieren" class="leise" type="button">Passwort kopieren</button>
+          <span class="meldung" id="kopiert" role="status" aria-live="polite"></span>
+        </div>
+        <p style="margin-top:14px">Speichere es jetzt. Dieser Link funktioniert nicht nochmals. Wie es weitergeht, steht
+          in der Mail.</p>
+      </div>
+    </div>
+  </main>
+  <script src="/passwort.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Jellyfin-Zugang</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <div class="kopf"><span class="led" aria-hidden="true"></span>Jellyfin · Zugang</div>
+    <div class="inhalt">
+      <h1>Zugang zu meinem Jellyfin</h1>
+      <p>Filme und Serien wie auf Netflix, auf meinem eigenen Server. Füll das Formular aus. Sobald ich
+        freigebe, bekommst du eine Mail mit allem, was du brauchst.</p>
+
+      <form id="formular" novalidate>
+        <label>Dein Name
+          <input name="name" autocomplete="name" required minlength="2" maxlength="60">
+        </label>
+        <label>E-Mail
+          <input name="email" type="email" autocomplete="email" required maxlength="120">
+        </label>
+        <label>Wunsch-Benutzername <small>(optional, 3–20 Zeichen: Buchstaben, Zahlen, . _ -)</small>
+          <input name="benutzer" autocomplete="off" maxlength="20" pattern="[A-Za-z0-9._\-]{3,20}"
+                 placeholder="z.B. max.muster">
+        </label>
+        <label>Einladungscode <small>(hast du von mir bekommen)</small>
+          <input name="code" autocomplete="off" required maxlength="100">
+        </label>
+        <div class="falle" aria-hidden="true">
+          <label>Website <input name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <button type="submit">Zugang anfragen</button>
+        <p class="meldung" id="meldung" role="status" aria-live="polite"></p>
+      </form>
+
+      <div id="danke" hidden>
+        <div class="lcd">✓ Anfrage gesendet</div>
+        <p style="margin-top:14px">Danke! Sobald ich freigebe, bekommst du eine Mail mit der Anleitung und deinen
+          Zugangsdaten. Schau auch im Spam-Ordner nach.</p>
+      </div>
+    </div>
+    <div class="fuss">Deine Angaben brauche ich nur für den Zugang. Sie werden nach dem Entscheid hier gelöscht.</div>
+  </main>
+  <script src="/zugang.js" defer></script>
+</body>
+</html>

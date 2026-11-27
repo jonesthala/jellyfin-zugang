@@ -1,0 +1,168 @@
+:root {
+  --wall: #e3e4e0;
+  --wall-ink: #55585a;
+  --panel: #fbfbf7;
+  --line: #cfd0cb;
+  --ink: #17181a;
+  --muted: #55585a;
+  --sig: #f0561c;
+  --sig-deep: #c4410e;
+  --on-sig: #1b0d06;
+  --lcd: #17120f;
+  --lcd-ink: #ff8d52;
+  --lcd-dim: #8a5a40;
+  --field: #ffffff;
+  --bad: #b3261e;
+  --r: 4px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --wall: #121315;
+    --wall-ink: #9a9da1;
+    --panel: #1c1d20;
+    --line: #3a3d42;
+    --ink: #f3f3f0;
+    --muted: #a7aaae;
+    --field: #26282c;
+    --bad: #ff8a80;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  min-height: 100vh;
+  background: var(--wall);
+  color: var(--ink);
+  font: 16px/1.5 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 48px 16px;
+}
+
+main {
+  width: 100%;
+  max-width: 460px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .5) inset, 0 12px 32px rgba(0, 0, 0, .08);
+  overflow: hidden;
+}
+
+.kopf {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  background: var(--lcd);
+  color: var(--lcd-ink);
+  font: 600 13px/1 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sig);
+  box-shadow: 0 0 8px var(--sig);
+}
+
+.inhalt { padding: 22px 22px 26px; }
+
+h1 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+}
+
+p { margin: 0 0 14px; color: var(--muted); }
+
+form { display: grid; gap: 14px; margin-top: 18px; }
+
+label { display: grid; gap: 5px; font-weight: 600; font-size: 14px; }
+
+label small { font-weight: 400; color: var(--muted); }
+
+input {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 10px 12px;
+}
+
+input:focus-visible, button:focus-visible {
+  outline: 2px solid var(--sig);
+  outline-offset: 2px;
+}
+
+button {
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--on-sig);
+  background: var(--sig);
+  border: 0;
+  border-radius: var(--r);
+  padding: 13px 16px;
+  cursor: pointer;
+}
+
+button:hover { background: var(--sig-deep); color: #fff; }
+
+button:disabled { opacity: .6; cursor: progress; }
+
+button.leise {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  font-weight: 600;
+  padding: 8px 12px;
+}
+
+.falle {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.meldung { min-height: 1.5em; margin: 0; font-size: 14px; }
+
+.meldung.schlecht { color: var(--bad); }
+
+.lcd {
+  background: var(--lcd);
+  color: var(--lcd-ink);
+  border-radius: var(--r);
+  padding: 14px 16px;
+  font: 15px/1.7 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  word-break: break-all;
+}
+
+.lcd span { color: var(--lcd-dim); }
+
+.zeile { display: flex; gap: 8px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+
+.fuss {
+  padding: 12px 22px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+[hidden] { display: none !important; }

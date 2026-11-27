@@ -1,0 +1,14 @@
+{
+  "name": "jellyfin-zugang",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web form for friends without Discord to ask for access to a home Jellyfin server; the homelab bot fetches the requests.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}
