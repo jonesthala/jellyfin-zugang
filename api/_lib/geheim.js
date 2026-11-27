@@ -6,9 +6,13 @@
  */
 import { createCipheriv, createDecipheriv, createHash, randomBytes, timingSafeEqual } from 'node:crypto'
 
+/** SECRET_KEY, oder wenn der fehlt ein eigener Schlüssel aus BOT_TOKEN (ein Wert weniger zum Eintragen). */
 function schluessel() {
-  const geheim = process.env.SECRET_KEY || ''
-  if (geheim.length < 32) throw new Error('SECRET_KEY fehlt oder ist zu kurz (mindestens 32 Zeichen).')
+  const eigener = process.env.SECRET_KEY || ''
+  const geheim = eigener || (process.env.BOT_TOKEN ? `jellyfin-zugang:geheim:${process.env.BOT_TOKEN}` : '')
+  if ((eigener || process.env.BOT_TOKEN || '').length < 32) {
+    throw new Error('SECRET_KEY oder BOT_TOKEN fehlt oder ist zu kurz (mindestens 32 Zeichen).')
+  }
   return createHash('sha256').update(geheim).digest()
 }
 

@@ -17,7 +17,7 @@ on ✅: bot creates the Jellyfin account ──► POST /api/bot/freigeben
 on ❌: POST /api/bot/ablehnen ──► short mail, request deleted
 ```
 
-- **No password in the mail.** It is stored encrypted (AES-256-GCM, `SECRET_KEY`) for at most 7 days and shown
+- **No password in the mail.** It is stored encrypted (AES-256-GCM, `SECRET_KEY` or a key from `BOT_TOKEN`) for at most 7 days and shown
   exactly once on `/passwort`, after a click (so mail scanners that open links don't use it up).
 - **Spam:** an invite code you give to friends, a hidden trap field, 5 tries per hour and IP. At most one open
   request per e-mail.
@@ -38,7 +38,7 @@ on ❌: POST /api/bot/ablehnen ──► short mail, request deleted
 |---|---|
 | `INVITE_CODE` | The code friends type in, at least 6 characters |
 | `BOT_TOKEN` | Shared with the bot (`SIGNUP_TOKEN` there), at least 32 random characters |
-| `SECRET_KEY` | Encrypts the one-time passwords, at least 32 random characters |
+| `SECRET_KEY` | Optional: encrypts the one-time passwords (default: a key derived from `BOT_TOKEN`) |
 | `RESEND_API_KEY` | Resend API key (sending access) |
 | `MAIL_FROM` | Sender, e.g. `Jellyfin <jellyfin@example.com>` (domain verified at Resend) |
 | `MAIL_REPLY_TO` | Optional: where replies go |

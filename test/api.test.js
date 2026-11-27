@@ -154,6 +154,16 @@ describe('Bot', () => {
     assert.deepEqual((await rufe(ablehnen, { headers: BOT, body: { id: a.id } })).daten, { ok: true, schon: true })
   })
 
+  it('ohne SECRET_KEY verschlüsselt sie mit einem Schlüssel aus BOT_TOKEN', async () => {
+    delete process.env.SECRET_KEY
+    await rufe(anfrage, { body: GUT })
+    const [a] = await offen()
+    assert.equal((await rufe(freigeben, { headers: BOT, body: { id: a.id, ...FREIGABE } })).status, 200)
+    const token = mails[0].text.match(/passwort#([A-Za-z0-9_-]+)/)[1]
+    assert.doesNotMatch([...upstash.daten.values()].map((e) => String(e.wert)).join(' '), /Geheim-1234/)
+    assert.equal((await rufe(passwort, { body: { token } })).daten.passwort, 'Geheim-1234')
+  })
+
   it('HTML-Mail maskiert Namen', async () => {
     await rufe(anfrage, { body: { ...GUT, name: '<b>Max</b>' } })
     const [a] = await offen()
